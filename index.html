@@ -624,7 +624,7 @@ function yearItems(y){
  const fb=FB_EVENTS.filter(f=>f.d.startsWith(y)).map(f=>({...f,ti:f.t,type:'post',th:'img/logo.jpg',tx:f.k==='note'?'Heavenly Handmade published its booking terms on Facebook — see "How booking works" below.':'From the reviews on the Heavenly Handmade Facebook page — see "Kind words".',im:[]}));
  return [...fb,...ps,...vs].sort((a,b)=>a.d<b.d?-1:1);
 }
-const COVERS={2016:'img/fb/fb00.jpg',2017:'img/fb/fb15.jpg',2020:'img/fb/fb04.jpg',2022:'Ca969XdsOWY',2023:'C1Ss_MSMxqS'};
+const COVERS={2016:'img/fb/fb00.jpg',2017:'img/fb/fb15.jpg',2020:'img/fb/fb04.jpg',2022:'Ca969XdsOWY',2023:'CvP-143Mn1g'};
 function buildStory(){
  $('#line').innerHTML=[...YEARS].reverse().map(y=>{const items=yearItems(String(y));
   const posts=items.filter(i=>i.type==='post'&&i.c).length,vids=items.filter(i=>i.type==='video').length;
