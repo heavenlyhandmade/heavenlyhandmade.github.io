@@ -75,7 +75,7 @@ img{color:transparent}
 </style>
 <header class="nav" id="nav"><div class="wrap">
  <a class="brand" href="#top"><img src="img/logo.jpg" alt="Heavenly Handmade logo">Heavenly Handmade</a>
- <nav class="links" aria-label="Sections"><a href="#collections">Collections</a><a href="#gallery">Gallery</a><a href="#films">Films</a><a href="#story">Our story</a><a href="#words">Reviews</a><a href="#follow">Follow</a></nav>
+ <nav class="links" aria-label="Sections"><a href="#collections">Collections</a><a href="#gallery">Gallery</a><a href="#edit">New films</a><a href="#films">Films</a><a href="#story">Our story</a><a href="#words">Reviews</a><a href="#follow">Follow</a></nav>
  <div class="ctas"><a class="cbtn" href="mailto:tubaakhan.ta@gmail.com" title="tubaakhan.ta@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><span>Email</span></a><a class="cbtn wa" href="https://wa.me/923313919696" target="_blank" rel="noopener" title="WhatsApp 0331 3919696"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.9c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.4-.6-2.4-1.4-3.2-2.7-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg><span>WhatsApp</span></a></div>
 </div></header>
 
@@ -207,6 +207,46 @@ img{color:transparent}
 .fctl{display:flex;justify-content:center;gap:12px;margin-top:18px}.fctl button{min-width:52px;height:52px;border:1px solid var(--line);background:transparent;color:#f3ece2;font:400 14px Poppins,sans-serif;letter-spacing:.14em;cursor:pointer;padding:0 16px}.fctl button:hover{border-color:var(--gold);color:var(--gold)}
 @media(max-width:700px){.flow{height:70vh}}
 </style>
+<style>
+.edit{background:var(--ivory);padding:clamp(80px,10vw,140px) max(5vw,18px)}
+.edit .ehead{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;max-width:1320px;margin:0 auto clamp(36px,5vw,60px)}
+.edit .ehead h2{margin:6px 0 0;font-size:clamp(38px,5vw,68px);line-height:1.02}.edit .ehead h2 em{color:var(--gold)}
+.edit .ehead .lead{max-width:430px;margin:0;color:var(--soft)}
+.ebody{display:grid;grid-template-columns:minmax(300px,.85fr) 1.4fr;gap:clamp(28px,4vw,64px);max-width:1320px;margin:0 auto;align-items:start}
+.efeat{position:relative;position:sticky;top:96px}
+.efeat .fr{position:relative;aspect-ratio:9/15;border-radius:999px 999px 0 0;overflow:hidden;background:var(--night);box-shadow:0 40px 80px -40px rgba(31,25,21,.55)}
+.efeat .fr:after{content:"";position:absolute;inset:12px;border:1px solid rgba(243,236,226,.45);border-radius:999px 999px 0 0;pointer-events:none}
+.efeat video{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .6s}
+.efeat .cap{text-align:center;margin-top:22px}.efeat .cap small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.efeat .cap h3{margin:6px 0 0;font-size:clamp(24px,2.4vw,32px);font-style:italic;font-weight:400}
+.ebtns{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.ebtns button{height:48px;padding:0 24px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:500 12px Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
+.ebtns button.o{background:transparent;color:var(--ink)}.ebtns button:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:clamp(16px,2vw,26px)}
+.ec{all:unset;cursor:pointer;display:block;text-align:center}
+.ec .t{position:relative;aspect-ratio:9/14;border-radius:999px 999px 0 0;overflow:hidden;background:var(--sand);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.ec img,.ec video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ec .n{position:absolute;left:0;right:0;bottom:10px;font:italic 400 15px "Playfair Display",serif;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.ec .t:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 55%,rgba(22,17,14,.55));pointer-events:none}
+.ec .n{z-index:2}
+.ec p{margin:12px 0 0;font-size:13px;line-height:1.4;color:var(--ink);transition:color .3s}
+.ec small{display:block;margin-top:3px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.ec:hover .t,.ec:focus-visible .t{transform:translateY(-8px);box-shadow:0 26px 40px -22px rgba(31,25,21,.6)}.ec:hover img{transform:scale(1.07)}
+.ec:hover p{color:var(--gold)}
+.ec.on .t{outline:1px solid var(--gold);outline-offset:5px}
+@media(max-width:860px){.ebody{grid-template-columns:1fr}.efeat{position:relative;top:0;max-width:420px;margin:0 auto;width:100%}.egrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.egrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+<section class="edit" id="edit">
+ <div class="ehead"><div><p class="kick rv">New · December 2026</p><h2 class="rv">The <em>Latest</em> Edit</h2></div>
+ <p class="lead rv">Fourteen new films from recent events: mehndi nights, floral farshi, princess castles and garden evenings. Pick one to watch here, or play them all on the full screen.</p></div>
+ <div class="ebody">
+  <div class="efeat rv"><div class="fr"><video id="eV" muted loop playsinline preload="metadata"></video></div>
+   <div class="cap"><small id="eTag"></small><h3 id="eTi"></h3></div>
+   <div class="ebtns"><button id="ePlay">Play full screen</button><button class="o" id="eShuf">Shuffle all</button></div></div>
+  <div class="egrid" id="eGrid"></div>
+ </div>
+</section>
 <section class="band films dark c" id="films" style="padding-inline:0"><div class="wrap" style="padding-inline:max(5vw,18px)">
  <svg class="orn rv"><use href="#orn"/></svg>
  <p class="kick rv">Films</p>
@@ -641,6 +681,19 @@ Promise.all([fetch('posts.json').then(r=>r.json()),fetch('videos.json').then(r=>
  $('#shots').innerHTML=I(ref('Ca93Hs3P7vl'),'WhatsApp message from a client: everyone loved the setup and asked for your number')+I(ref('Ca91yFysjYM'),'Erum Ayaz recommends Heavenly Handmade on Facebook');hyd($('#shots'));
  filmList();buildHero();buildArches();buildCollections();buildMarquee();buildScenes();buildFilms();buildStory();buildGal();drawGal();
 }).catch(()=>{$('#line').textContent='Our story could not load. Please refresh the page.'});
+
+const NEW=[{"n": "n00", "ti": "Mehndi night, farshi seating", "tag": "Mehndi", "d": "2026-12-07", "mood": "new", "type": "video"}, {"n": "n01", "ti": "Colours of a mehndi", "tag": "Mehndi", "d": "2026-12-07", "mood": "new", "type": "video"}, {"n": "n02", "ti": "A walkway of fairy lights", "tag": "Evening", "d": "2026-12-07", "mood": "new", "type": "video"}, {"n": "n03", "ti": "A mehndi evening, complete setup", "tag": "Mehndi", "d": "2026-12-07", "mood": "new", "type": "video"}, {"n": "n04", "ti": "Birthday at the restaurant", "tag": "Birthday", "d": "2026-12-07", "mood": "new", "type": "video"}, {"n": "n05", "ti": "Butterfly birthday in pink & purple", "tag": "Birthday", "d": "2026-12-07", "mood": "new", "type": "video"}, {"n": "n06", "ti": "Floral farshi in pink", "tag": "Farshi", "d": "2026-12-07", "mood": "new", "type": "video"}, {"n": "n07", "ti": "The floral stage", "tag": "Wedding", "d": "2026-12-07", "mood": "new", "type": "video"}, {"n": "n08", "ti": "Princess castle birthday", "tag": "Birthday", "d": "2026-12-07", "mood": "new", "type": "video"}, {"n": "n09", "ti": "Spider-Man birthday", "tag": "Birthday", "d": "2026-12-07", "mood": "new", "type": "video"}, {"n": "n10", "ti": "A garden walkway", "tag": "Evening", "d": "2026-12-07", "mood": "new", "type": "video"}, {"n": "n11", "ti": "The mango party", "tag": "Birthday", "d": "2026-12-07", "mood": "new", "type": "video"}, {"n": "n12", "ti": "Pink reception under the canopy", "tag": "Reception", "d": "2026-12-07", "mood": "new", "type": "video"}, {"n": "n13", "ti": "A neon floral evening", "tag": "Evening", "d": "2026-12-07", "mood": "new", "type": "video"}];
+(()=>{const g=$('#eGrid'),v=$('#eV');if(!g)return;let ei=0;
+ g.innerHTML=NEW.map((f,i)=>`<button class="ec" data-i="${i}"><div class="t"><img src="film/${f.n}.jpg" alt="" loading="lazy"><span class="n">No. ${String(i+1).padStart(2,'0')}</span></div><p>${esc(f.ti)}</p><small>${esc(f.tag)}</small></button>`).join('');
+ const set=i=>{ei=i;const f=NEW[i];v.style.opacity=0;setTimeout(()=>{v.poster=`film/${f.n}.jpg`;v.src=`film/${f.n}.mp4`;v.style.opacity=1;if(vis)v.play().catch(()=>{})},250);$('#eTi').textContent=f.ti;$('#eTag').textContent=`No. ${String(i+1).padStart(2,'0')} · ${f.tag}`;g.querySelectorAll('.ec').forEach((b,j)=>b.classList.toggle('on',j===i))};
+ let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting;vis?v.play().catch(()=>{}):v.pause()},{threshold:.25}).observe(v);
+ g.addEventListener('click',e=>{const b=e.target.closest('.ec');if(!b)return;const i=+b.dataset.i;if(i===ei)openPlayer(NEW,i);else{set(i);if(innerWidth<860)v.scrollIntoView({behavior:'smooth',block:'center'})}});
+ g.addEventListener('mouseover',e=>{const b=e.target.closest('.ec');if(!b||b.querySelector('video')||matchMedia('(hover:none)').matches)return;const f=NEW[+b.dataset.i],pv=document.createElement('video');pv.muted=true;pv.loop=true;pv.playsInline=true;pv.src=`film/${f.n}.mp4`;b.querySelector('.t').appendChild(pv);pv.play().catch(()=>{});b.addEventListener('mouseleave',()=>pv.remove(),{once:true})});
+ v.parentElement.addEventListener('click',()=>openPlayer(NEW,ei));v.parentElement.style.cursor='pointer';
+ $('#ePlay').onclick=()=>openPlayer(NEW,ei);
+ $('#eShuf').onclick=()=>{openPlayer(shuffleFrom(NEW,Math.floor(Math.random()*NEW.length)),0)};
+ set(0)})();
+
 }
 </script>
 </body>
