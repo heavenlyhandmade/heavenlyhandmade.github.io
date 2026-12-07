@@ -1,0 +1,22 @@
+name: Publish website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copy the website files into the site branch
+        run: |
+          git clone --depth 1 https://github.com/Syed-Wasiali/heavenly-handmade source
+          cd source
+          rm -rf .git
+          git init -b site
+          git config user.name "Heavenly Handmade"
+          git config user.email "heavenlyhandmade@users.noreply.github.com"
+          git add -A
+          git commit -m "Heavenly Handmade website"
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" site
