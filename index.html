@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heavenly Handmade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a luxury décor house — calm, confident, generous with space; the work does the talking.
+   IDEA: the arch of a mehndi stage. Every important picture sits in an arch, like a doorway into one of her events.
+   PICTURE: the rooms opener, then arches of her own photos and films, never stretched past their real size.
+   COLOUR and TYPE: warm ivory paper and espresso night bands, ink text, antique gold; Playfair Display for titles, Poppins for reading.
+   LAYOUT: centred statements, lookbook grids, a film carousel, a vertical story line, an archive; content up to 1240px. */
+:root{color-scheme:light;--paper:#fbf8f3;--ivory:#f3ece2;--sand:#ebe1d4;--ink:#1f1915;--soft:#76685d;--gold:#a5814b;--line:#e2d6c7;--night:#16110e}
+.dark{--bg2:#1f1915;--bg3:#2a221d;--line:rgba(243,236,226,.15);--ivory:#f3ece2;--mute:#b9aa9b;--gold:#cfab72;background:var(--night);color:#f3ece2;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.8 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.4vw,56px)}h3{font-size:26px}
+.band{padding:clamp(72px,10vw,140px) max(5vw,18px)}.wrap{max-width:1240px;margin:0 auto}
+.kick{font:500 12px Poppins,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+.lead{color:var(--soft);max-width:58ch;margin:18px 0 0;font-size:17px}.dark .lead{color:var(--mute)}
+.c{text-align:center}.c .lead{margin-inline:auto}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 30px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 12px Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .4s,color .4s}
+.btn:hover{background:var(--ink);color:var(--paper)}.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}.btn.gold:hover{background:var(--ink);border-color:var(--ink)}
+.dark .btn{border-color:rgba(243,236,226,.6);color:#f3ece2}.dark .btn:hover{background:#f3ece2;color:#16110e}.dark .btn.gold{background:var(--gold);border-color:var(--gold);color:#16110e}
+.arch{border-radius:999px 999px 0 0;overflow:hidden;background:var(--sand)}
+.arch img,.arch video{width:100%;height:100%;object-fit:cover;display:block}
+.orn{display:block;width:120px;height:14px;margin:0 auto 26px;color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1.3s ease,transform 1.3s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<style>
+img{color:transparent}
+/* hover: things lift towards you, words get an underline */
+.links a,.cl a,.side .by,.foot a{position:relative;text-decoration:none}
+.links a::after,.cl a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:center;transition:transform .45s ease}
+.cl a::after{left:0;right:0;bottom:-3px}
+.links a:hover::after,.cl a:hover::after{transform:scaleX(1)}
+.harch,.col .arch,.arches .arch,.yr .arch,.sc,.shots img,.gal button,.mq button,.thumbs button,.fc,.facts div,.mark{transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s ease}
+.harch:hover{transform:translateY(-8px) scale(1.015);box-shadow:0 60px 120px rgba(70,45,20,.28)}
+.col:hover .arch,.arches figure:hover .arch,.yr:hover .arch{transform:translateY(-10px);box-shadow:0 34px 70px rgba(70,45,20,.25)}
+.gal button:hover,.thumbs button:hover,.shots img:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(40,25,10,.28);position:relative;z-index:2}
+.mq button:hover{transform:translateY(-6px) scale(1.04);box-shadow:0 22px 44px rgba(0,0,0,.6);z-index:2}
+.facts div:hover{transform:translateY(-4px)}
+.mark:hover{transform:rotate(-6deg) scale(1.06)}
+.col h3,.arches figcaption,.yr .num,.sc2 h3,.fmeta h3,.side .by,.hcap{display:inline;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s ease}
+.col:hover h3,.arches figure:hover figcaption,.yr:hover .num,.sc2:hover h3,.side .by:hover,.hcap:hover{background-size:100% 1px}
+.col h3{display:inline-block;margin-top:22px}.arches figcaption{display:block;background-position:50% 100%}.arches figure:hover figcaption{color:var(--ink)}
+.yr .txt li{transition:padding .4s,color .4s}.yr .txt li:hover{padding-left:10px;color:var(--gold)}.yr:nth-child(even) .txt li:hover{padding-left:0;padding-right:10px}
+.terms li{transition:padding .4s}.terms li:hover{padding-left:8px}
+.btn{transition:background .4s,color .4s,transform .4s,box-shadow .4s}.btn:hover,.cbtn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(40,25,10,.18)}
+.mrow{transition:background .4s}.mrow:hover{background:var(--ivory)}
+.q p{transition:color .5s}
+@media (hover:none){.harch:hover,.col:hover .arch,.arches figure:hover .arch,.yr:hover .arch{transform:none}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="orn" viewBox="0 0 120 14"><path d="M0 7h46M74 7h46" stroke="currentColor" stroke-width=".8"/><path d="M60 1l6 6-6 6-6-6z" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="60" cy="7" r="1.6" fill="currentColor"/></symbol></svg>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(251,248,243,.9);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .5s,box-shadow .5s}.nav.show{border-color:var(--line);box-shadow:0 8px 30px rgba(60,40,20,.06)}
+.cbtn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid var(--line);text-decoration:none;font:500 11px Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:var(--ink);transition:border-color .3s,background .3s}.cbtn svg{width:18px;height:18px;flex:none}.cbtn:hover{border-color:var(--ink)}.cbtn.wa{background:#1f7a4d;border-color:#1f7a4d;color:#fff}.cbtn.wa:hover{background:#17603c}
+.ctas{display:flex;gap:8px}
+.nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(4vw,16px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 20px "Playfair Display",serif;white-space:nowrap}
+.brand img{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover}
+.links{display:flex;margin-left:auto;margin-right:6px}.links a{white-space:nowrap;padding:10px 12px;text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}.links a:hover{color:var(--gold)}
+.nav .btn{min-height:42px;padding:0 20px}
+@media(max-width:1180px){.links{display:none}.ctas{margin-left:auto}}@media(max-width:560px){.cbtn span{display:none}.cbtn{padding:0 12px}.brand{font-size:17px}}
+</style>
+<header class="nav" id="nav"><div class="wrap">
+ <a class="brand" href="#top"><img src="img/logo.jpg" alt="Heavenly Handmade logo">Heavenly Handmade</a>
+ <nav class="links" aria-label="Sections"><a href="#collections">Collections</a><a href="#gallery">Gallery</a><a href="#films">Films</a><a href="#story">Our story</a><a href="#words">Reviews</a><a href="#follow">Follow</a></nav>
+ <div class="ctas"><a class="cbtn" href="mailto:tubaakhan.ta@gmail.com" title="tubaakhan.ta@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><span>Email</span></a><a class="cbtn wa" href="https://wa.me/923313919696" target="_blank" rel="noopener" title="WhatsApp 0331 3919696"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.9c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.4-.6-2.4-1.4-3.2-2.7-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg><span>WhatsApp</span></a></div>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:auto;padding:clamp(96px,11vh,120px) max(4vw,18px) clamp(28px,4vh,44px);display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 70%,#fffdf9 0%,var(--paper) 45%,var(--ivory) 100%);overflow:hidden}
+.hero .kick{text-align:center;margin-bottom:10px}
+.hname{text-align:center;font-size:clamp(52px,8.2vw,150px);line-height:.92;letter-spacing:-.02em;position:relative;z-index:2}
+.hname em{color:var(--gold)}
+.stage{flex:1;display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;gap:clamp(20px,3.4vw,60px);align-items:end;max-width:1300px;width:100%;margin:clamp(18px,3vh,34px) auto 0}
+.harch{position:relative;height:clamp(560px,86svh,900px);aspect-ratio:4/4.9;border-radius:999px 999px 0 0;overflow:hidden;background:var(--sand);box-shadow:0 40px 90px rgba(70,45,20,.18)}
+.harch::before{content:"";position:absolute;inset:10px 10px 0;border:1px solid rgba(255,255,255,.55);border-bottom:0;border-radius:999px 999px 0 0;z-index:3;pointer-events:none}
+.hs{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.hs.on{opacity:1}.hs img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.hs.on img{animation:kb 7s ease-out forwards}@keyframes kb{to{transform:scale(1.1)}}
+.side{padding-bottom:8px}.side.l{text-align:right}
+.side p{margin:0 0 16px;color:var(--soft);font-size:15px;line-height:1.7;max-width:30ch}.side.l p{margin-left:auto}
+.side .by{font:italic 400 22px "Playfair Display",serif;color:var(--ink);margin-bottom:10px}
+.side .acts{display:flex;gap:10px;flex-wrap:wrap}.side.l .acts{justify-content:flex-end}
+.hcap{font:italic 400 clamp(20px,1.9vw,26px)/1.3 "Playfair Display",serif;margin-bottom:6px;min-height:2.6em}
+.hcnt{font-size:12px;letter-spacing:.24em;color:var(--gold);margin-bottom:16px}
+.harr{display:flex;gap:10px}.harr button{width:50px;height:50px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}.harr button:hover{border-color:var(--ink)}
+.hbar{position:absolute;left:24px;right:24px;bottom:16px;z-index:3;height:1px;background:rgba(255,255,255,.35)}.hbar i{display:block;height:100%;width:0;background:#fff}
+@media(max-width:900px){.stage{grid-template-columns:1fr;justify-items:center;text-align:center}.side.l,.side{text-align:center}.side p{margin-inline:auto}.side .acts,.side.l .acts{justify-content:center}.harch{height:auto;width:100%;max-width:520px;aspect-ratio:4/5;order:-1}.side.r{display:none}}
+</style>
+<section class="hero" id="top">
+ <p class="kick">Event décor house · Karachi · Est. 2016</p>
+ <h1 class="hname">Heavenly <em>Handmade</em></h1>
+ <div class="stage">
+  <div class="side l"><div class="by">by Tuba Arsalan</div><p>Mehndis, nikkahs, birthdays and dinners — styled by hand, for the families who celebrate with us.</p><div class="acts"><a class="btn gold" href="https://wa.me/923313919696" target="_blank" rel="noopener">Book on WhatsApp</a><a class="btn" href="#collections">Explore</a></div></div>
+  <div class="harch" id="harch" aria-roledescription="slideshow" aria-label="Heavenly Handmade events"><div class="hbar"><i id="hbar"></i></div></div>
+  <div class="side r"><div class="hcap" id="hcap"></div><div class="hcnt" id="hcnt"></div><div class="harr"><button id="hPrev" aria-label="Previous photo">←</button><button id="hNext" aria-label="Next photo">→</button></div></div>
+ </div>
+</section>
+
+<style>
+.maison{background:var(--paper)}
+.maison .mark{width:84px;height:84px;border-radius:50%;margin:0 auto 26px;display:block;box-shadow:0 0 0 8px var(--ivory)}
+.maison h2{font-size:clamp(38px,5.4vw,72px);max-width:16ch;margin:0 auto}
+.maison h2 em{color:var(--gold)}
+.slider{position:relative;margin:clamp(50px,7vw,90px) auto 0}
+.arches{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 2px 6px}.arches::-webkit-scrollbar{display:none}
+.arches figure{flex:0 0 clamp(220px,26vw,330px);margin:0;scroll-snap-align:start}.arches .arch{aspect-ratio:3/4.3}.arches .arch img{transition:transform 1.6s}.arches figure:hover img{transform:scale(1.05)}
+.arches figcaption{margin-top:14px;font:italic 400 17px "Playfair Display",serif;color:var(--soft);text-align:center}
+.sarr{display:flex;justify-content:center;gap:10px;margin-top:26px}.sarr button{width:52px;height:52px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}.sarr button:hover{border-color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1080px;margin:clamp(50px,7vw,90px) auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:28px 10px;text-align:center;border-left:1px solid var(--line)}.facts div:first-child{border-left:0}
+.facts b{display:block;font:400 clamp(30px,3.4vw,44px)/1 "Playfair Display",serif;margin-bottom:10px}.facts span{font-size:13px;color:var(--soft)}
+@media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+</style>
+<section class="band maison c" id="maison"><div class="wrap">
+ <img class="mark rv" src="img/logo.jpg" alt="Heavenly Handmade Creations by Tuba Arsalan">
+ <p class="kick rv">Est. 2016 · Karachi</p>
+ <h2 class="rv">Let's plan a party with <em>fun &amp; memories</em></h2>
+ <p class="lead rv">Heavenly Handmade is the event décor house of Tuba Arsalan. From handmade party pieces to full mehndi stages, every setup is designed around the family it is made for — at homes, restaurants, banquet halls, farmhouses and on the beach.</p>
+ <div class="slider rv"><div class="arches" id="arches" tabindex="0" aria-label="Recent work"></div><div class="sarr"><button data-s="-1" aria-label="Previous">←</button><button data-s="1" aria-label="Next">→</button></div></div>
+ <div class="facts rv"><div><b>2016</b><span>first client reviews</span></div><div><b id="stEvents">400+</b><span>events shared</span></div><div><b>100%</b><span>recommend · 21 reviews</span></div><div><b>2K+</b><span>Facebook followers</span></div></div>
+</div></section>
+
+<style>
+.collections{background:var(--ivory)}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3.6vw,54px) clamp(18px,2.6vw,40px);margin-top:clamp(46px,6vw,80px)}
+.col{display:block;border:0;padding:0;background:none;text-align:center;cursor:pointer;color:inherit;font:inherit}
+.col .arch{aspect-ratio:3/4;position:relative}.col .arch img{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease,transform 6s ease}.col .arch img.on{opacity:1;transform:scale(1.06)}
+.col .dots2{display:flex;justify-content:center;gap:6px;margin-top:14px}.col .dots2 i{width:5px;height:5px;transform:rotate(45deg);border:1px solid var(--gold)}.col .dots2 i.on{background:var(--gold)}
+.col h3{margin-top:22px;font-size:clamp(22px,2.2vw,28px)}.col p{margin:6px 0 10px;color:var(--soft);font-size:14px}
+.col span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid currentColor;padding-bottom:3px}
+@media(max-width:860px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band collections" id="collections"><div class="wrap c">
+ <svg class="orn rv"><use href="#orn"/></svg>
+ <p class="kick rv">The collections</p>
+ <h2 class="rv">Décor for every celebration</h2>
+ <p class="lead rv">Every theme can be made to order. Choose a collection to see the events behind it.</p>
+ <div class="cgrid" id="cgrid"></div>
+</div></section>
+
+<style>
+.gallery{overflow:hidden;padding-inline:0}
+.mrows{display:grid;gap:12px;margin-top:clamp(40px,5vw,64px)}
+.mq{display:flex;width:max-content;gap:12px;animation:mq var(--t,120s) linear infinite}
+.mq.rev{animation-direction:reverse}.mrows:hover .mq{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq button{flex:none;width:clamp(170px,17vw,240px);aspect-ratio:1;border:0;padding:0;overflow:hidden;background:#2a221d;cursor:zoom-in;position:relative}
+.mq button:nth-child(3n+2){width:clamp(130px,13vw,180px)}
+.mq img{width:100%;height:100%;object-fit:cover;filter:saturate(.95);transition:transform 1.2s,filter .6s}.mq button:hover img{transform:scale(1.07);filter:saturate(1.1)}
+.mq .pv::after{content:"";position:absolute;right:10px;bottom:10px;border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;filter:drop-shadow(0 0 3px #000)}
+@media (prefers-reduced-motion:reduce){.mrows{overflow-x:auto}}
+</style>
+<section class="band gallery dark c" id="gallery">
+ <div class="wrap" style="padding-inline:max(5vw,18px)"><svg class="orn rv"><use href="#orn"/></svg><p class="kick rv">The gallery</p><h2 class="rv">Hundreds of celebrations</h2><p class="lead rv">Every event from her pages, always moving. Hover to pause and tap any photo to open it.</p></div>
+ <div class="mrows" id="mrows"></div>
+ <div class="wrap" style="margin-top:40px"><a class="btn" href="#archive">See the full archive</a></div>
+</section>
+
+<style>
+.scenes{position:relative;height:min(88vh,820px);margin-top:clamp(40px,5vw,60px);overflow:hidden;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#000}
+.sbg{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}.sbg.on{opacity:1}
+.sbg img{width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(.95);transform:scale(1.04);transition:transform 9s ease}.sbg.on img{transform:scale(1.12)}
+.scenes::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 60%,rgba(0,0,0,.65));pointer-events:none}
+.sc2{position:relative;z-index:2;border:0;border-left:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;padding:0;font:inherit;text-align:center}
+.sc2:first-child{border-left:0}
+.sc2 .tab{width:100%;padding:34px 16px 30px;transition:background .5s,color .5s}
+.sc2 h3{font-size:clamp(22px,2.2vw,32px);font-weight:400}
+.sc2 .tab small{display:block;margin-top:8px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.8}
+.sc2.on .tab{background:var(--paper);color:var(--ink)}.sc2.on .tab small{color:var(--gold);opacity:1}
+.sc2 .play{margin-top:auto;margin-bottom:44px;display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}
+.sc2 .play i{width:58px;height:58px;border:1px solid rgba(255,255,255,.75);border-radius:50%;display:grid;place-items:center}.sc2 .play i::after{content:"";margin-left:4px;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.sc2.on .play,.sc2:focus-visible .play{opacity:1;transform:none}
+@media(max-width:800px){.scenes{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr auto;height:80vh}.sc2{border-left:0;border-top:1px solid rgba(255,255,255,.25)}.sc2 .play{margin-bottom:20px}.sc2 .tab{padding:22px 10px}}
+.pl{position:fixed;inset:0;z-index:120;background:#000;display:none;color:#fff}.pl.open{display:block}
+.pl canvas{position:absolute;inset:-8%;width:116%;height:116%;filter:blur(50px) brightness(.45) saturate(1.2)}
+.pl video{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:min(100%,100svh);max-width:100%;object-fit:contain;background:#000;box-shadow:0 0 120px rgba(0,0,0,.8)}
+.ptop{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;gap:12px;padding:16px max(3vw,14px);background:linear-gradient(180deg,rgba(0,0,0,.7),transparent)}
+.ptop .t{margin-right:auto}.ptop h3{font-size:clamp(18px,2vw,26px)}.ptop p{margin:2px 0 0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#cfab72}
+.pb{min-width:46px;height:46px;padding:0 14px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font:400 13px Poppins,sans-serif;letter-spacing:.08em;cursor:pointer}.pb[aria-pressed=true]{background:#cfab72;border-color:#cfab72;color:#16110e}
+.pnav{position:absolute;top:50%;z-index:3;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);color:#fff;font-size:22px;cursor:pointer;transform:translateY(-50%)}.pnav.p{left:max(2vw,10px)}.pnav.n{right:max(2vw,10px)}
+.pq{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;gap:8px;overflow-x:auto;padding:14px max(3vw,14px) 16px;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);scrollbar-width:none}
+.pq button{flex:none;width:54px;aspect-ratio:9/16;border:1px solid transparent;padding:0;background:#222;cursor:pointer;opacity:.55;transition:opacity .3s}.pq button img{width:100%;height:100%;object-fit:cover}.pq button.on{opacity:1;border-color:#cfab72}
+.pprog{position:absolute;left:0;right:0;top:0;height:2px;z-index:4;background:rgba(255,255,255,.15)}.pprog i{display:block;height:100%;width:0;background:#cfab72}
+@media(max-width:600px){.pnav{display:none}.ptop{flex-wrap:wrap}}
+</style>
+<style>
+.films{overflow:hidden}
+.flow{position:relative;height:min(80vh,720px);margin-top:50px;display:grid;place-items:center}
+.fc{position:absolute;top:0;height:100%;aspect-ratio:9/16;left:50%;border:0;padding:0;background:#000;cursor:pointer;overflow:hidden;transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity 1s,filter 1s;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.fc img,.fc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fc.off{opacity:0;pointer-events:none}
+.fmeta{text-align:center;margin-top:28px;min-height:70px}.fmeta h3{font-size:clamp(24px,2.6vw,32px);font-style:italic}.fmeta p{margin:4px 0 0;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.fctl{display:flex;justify-content:center;gap:12px;margin-top:18px}.fctl button{min-width:52px;height:52px;border:1px solid var(--line);background:transparent;color:#f3ece2;font:400 14px Poppins,sans-serif;letter-spacing:.14em;cursor:pointer;padding:0 16px}.fctl button:hover{border-color:var(--gold);color:var(--gold)}
+@media(max-width:700px){.flow{height:70vh}}
+</style>
+<section class="band films dark c" id="films" style="padding-inline:0"><div class="wrap" style="padding-inline:max(5vw,18px)">
+ <svg class="orn rv"><use href="#orn"/></svg>
+ <p class="kick rv">Films</p>
+ <h2 class="rv">See it come alive</h2>
+ <p class="lead rv">Choose a mood, press play, and her films run one after another on the full screen. Shuffle them for a surprise.</p></div>
+ <div class="scenes rv" id="scenes"></div>
+ <div class="wrap" style="padding-inline:max(5vw,18px)">
+ <p class="kick" style="margin-top:clamp(60px,8vw,100px)">All films</p>
+ <div class="flow" id="flow"></div>
+ <div class="fmeta" id="fmeta"></div>
+ <div class="fctl"><button id="fPrev" aria-label="Previous film">←</button><button id="fSound" aria-pressed="false">Sound off</button><button id="fNext" aria-label="Next film">→</button></div>
+</div></section>
+
+<style>
+.story{background:var(--paper)}
+.line{position:relative;margin-top:clamp(60px,8vw,110px)}
+.line::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.yr{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,8vw,130px);align-items:center;margin-bottom:clamp(70px,9vw,130px)}
+.yr::before{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;border:1px solid var(--gold);background:var(--paper);transform:translate(-50%,-50%) rotate(45deg)}
+.yr .arch{aspect-ratio:4/5;max-width:440px;width:100%;justify-self:end}
+.yr .arch img.logo{object-fit:contain;padding:16%;background:#fff}
+.yr:nth-child(even) .arch{order:2;justify-self:start}
+.yr .num{font:400 clamp(64px,8vw,112px)/1 "Playfair Display",serif;color:var(--gold)}
+.yr .cnt{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin:6px 0 16px}
+.yr ul{list-style:none;margin:0 0 26px;padding:0}.yr li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.6}
+.yr:nth-child(even) .txt{text-align:right}
+@media(max-width:800px){.line::before,.yr::before{display:none}.yr{grid-template-columns:1fr;gap:26px}.yr .arch,.yr:nth-child(even) .arch{order:0;justify-self:center}.yr:nth-child(even) .txt{text-align:left}}
+</style>
+<section class="band story" id="story"><div class="wrap">
+ <div class="c"><svg class="orn rv"><use href="#orn"/></svg><p class="kick rv">Our story</p><h2 class="rv">A decade, year by year</h2>
+ <p class="lead rv">Every year's work, gathered from her Facebook, Instagram and TikTok. Open a year's diary to see each month, photo and film.</p></div>
+ <div class="line" id="line"></div>
+</div></section>
+
+<style>
+.words{background:var(--sand);overflow:hidden}
+.qwrap{position:relative;min-height:300px;max-width:960px;margin:34px auto 0}
+.q{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.2s;display:flex;flex-direction:column;justify-content:center;pointer-events:none}.q.on{opacity:1;pointer-events:auto}
+.q p{font:italic 400 clamp(24px,3vw,38px)/1.38 "Playfair Display",serif;margin:0 0 26px}
+.q footer{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}.q footer span{display:block;color:var(--soft);letter-spacing:.06em;text-transform:none;margin-top:6px;font-size:14px}
+.qnav{display:flex;justify-content:center;gap:12px;min-height:44px;align-items:center;margin-top:20px}.qnav button{width:10px;height:10px;border:1px solid var(--gold);background:transparent;padding:0;cursor:pointer;transform:rotate(45deg)}.qnav button[aria-current=true]{background:var(--gold)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,260px));justify-content:center;gap:18px;margin-top:46px}.shots img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff;box-shadow:0 18px 50px rgba(60,40,20,.15)}
+@media(max-width:700px){.qwrap{min-height:440px}}
+</style>
+<section class="band words c" id="words"><div class="wrap">
+ <svg class="orn rv"><use href="#orn"/></svg>
+ <p class="kick rv">Kind words</p>
+ <h2 class="rv">Every reviewer recommends us</h2>
+ <div class="qwrap" id="qwrap"></div>
+ <div class="qnav" id="qnav"></div>
+ <div class="shots" id="shots"></div>
+</div></section>
+
+<style>
+.archive{background:var(--paper)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:34px 0 36px}
+.chip{min-height:42px;padding:0 18px;border:1px solid var(--line);background:transparent;color:var(--soft);font:400 13px Poppins,sans-serif;letter-spacing:.06em;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.gal{columns:4 250px;column-gap:10px}
+.gal button{display:block;width:100%;margin:0 0 10px;padding:0;border:0;overflow:hidden;cursor:zoom-in;background:var(--ivory);break-inside:avoid}
+.gal img{display:block;width:100%;height:auto;transition:transform 1.4s ease}.gal button:hover img{transform:scale(1.04)}
+</style>
+<section class="band archive" id="archive"><div class="wrap c">
+ <svg class="orn rv"><use href="#orn"/></svg>
+ <p class="kick rv">The archive</p>
+ <h2 class="rv">Every detail, captured</h2>
+ <p class="lead rv" id="galLead">Every photo from her pages, newest first.</p>
+ <div class="chips" id="gfilter"></div>
+ <div class="gal" id="gal"></div>
+ <div style="margin-top:34px"><button class="btn" id="gmore">Show more</button></div>
+</div></section>
+
+<style>
+.socials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:50px}
+.sc{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:var(--ivory);transition:border-color .4s,transform .6s}
+.sc:hover{border-color:var(--gold);transform:translateY(-4px)}
+.sch{display:flex;align-items:center;gap:16px;padding:20px 22px}
+.ico{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center}.ico svg{width:28px;height:28px}
+.sch b{display:block;font:400 26px/1.1 "Playfair Display",serif}.sch small{color:var(--mute);font-size:13px}
+.sch .go{margin-left:auto;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.shot{position:relative;margin:0 22px;border:1px solid var(--line);border-bottom:0;overflow:hidden;aspect-ratio:16/9;background:#000}
+.shot::before{content:"";display:block;height:22px;background:#221b17;border-bottom:1px solid var(--line);background-image:radial-gradient(circle at 12px 11px,#6b5a50 3px,transparent 4px),radial-gradient(circle at 26px 11px,#6b5a50 3px,transparent 4px),radial-gradient(circle at 40px 11px,#6b5a50 3px,transparent 4px)}
+.shot img{width:100%;height:calc(100% - 22px);object-fit:cover;object-position:top;transition:transform 4s ease}.sc:hover .shot img{transform:translateY(-6%)}
+.sstats{display:flex;gap:26px;padding:16px 22px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}.sstats b{color:var(--ivory);font-weight:500}
+@media(max-width:820px){.socials{grid-template-columns:1fr}.sch .go{display:none}}
+</style>
+<section class="band dark" id="follow"><div class="wrap">
+ <p class="kick rv">Follow the story</p>
+ <h2 class="rv">See new work every week</h2>
+ <div class="socials">
+  <a class="sc rv" href="https://www.facebook.com/heavenlyhandmade.ta.pk" target="_blank" rel="noopener">
+   <div class="sch"><span class="ico" style="background:#1877F2"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13.4 21.9v-7.6h2.6l.4-3h-3v-1.9c0-.9.3-1.5 1.5-1.5h1.6V5.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6v7.6h3.1z"/></svg></span><span><b>Facebook</b><small>Heavenly Handmade</small></span><span class="go">Visit →</span></div>
+   <div class="shot"><img src="img/social/facebook.jpg" alt="Heavenly Handmade's Facebook page" loading="lazy"></div>
+   <div class="sstats"><span><b>2K</b> followers</span><span><b>100%</b> recommend</span><span><b>21</b> reviews</span></div>
+  </a>
+  <a class="sc rv" href="https://www.instagram.com/heavenlyhandmade_tuba/" target="_blank" rel="noopener">
+   <div class="sch"><span class="ico" style="background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="#fff" stroke="none"/></svg></span><span><b>Instagram</b><small>@heavenlyhandmade_tuba</small></span><span class="go">Visit →</span></div>
+   <div class="shot"><img src="img/social/instagram.jpg" alt="Heavenly Handmade's Instagram profile" loading="lazy"></div>
+   <div class="sstats"><span><b>294</b> posts</span><span><b>597</b> followers</span></div>
+  </a>
+  <a class="sc rv" href="https://www.tiktok.com/@heavenly.handmade7" target="_blank" rel="noopener">
+   <div class="sch"><span class="ico" style="background:#000;border:1px solid #333"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25F4EE" d="M15.8 2.6h-2.9v12.3a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.5a5.7 5.7 0 1 0 4.7 5.6V8.6a7.3 7.3 0 0 0 4.3 1.4V7.1a4.3 4.3 0 0 1-4.3-4.5z" transform="translate(-.7 -.5)"/><path fill="#FE2C55" d="M15.8 2.6h-2.9v12.3a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.5a5.7 5.7 0 1 0 4.7 5.6V8.6a7.3 7.3 0 0 0 4.3 1.4V7.1a4.3 4.3 0 0 1-4.3-4.5z" transform="translate(.7 .5)"/><path fill="#fff" d="M15.8 2.6h-2.9v12.3a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.5a5.7 5.7 0 1 0 4.7 5.6V8.6a7.3 7.3 0 0 0 4.3 1.4V7.1a4.3 4.3 0 0 1-4.3-4.5z"/></svg></span><span><b>TikTok</b><small>@heavenly.handmade7</small></span><span class="go">Visit →</span></div>
+   <div class="shot"><img src="img/social/tiktok.jpg" alt="Heavenly Handmade by Tuba on TikTok" loading="lazy"></div>
+   <div class="sstats"><span><b>164</b> followers</span><span><b>1,564</b> likes</span></div>
+  </a>
+  <a class="sc rv" href="https://www.youtube.com/@heavenlyhandmade7693" target="_blank" rel="noopener">
+   <div class="sch"><span class="ico" style="background:#FF0000"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9.6 15.6V8.4l6.3 3.6z"/></svg></span><span><b>YouTube</b><small>@heavenlyhandmade7693</small></span><span class="go">Visit →</span></div>
+   <div class="shot"><img src="img/social/youtube.jpg" alt="Heavenly Handmade's YouTube channel" loading="lazy"></div>
+   <div class="sstats"><span><b>109</b> subscribers</span><span><b>123</b> videos</span></div>
+  </a>
+ </div>
+</div></section>
+
+
+
+<style>
+.terms .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px)}
+.terms ol{margin:0;padding:0;list-style:none;counter-reset:t}.terms li{counter-increment:t;display:grid;grid-template-columns:52px 1fr;padding:18px 0;border-top:1px solid var(--line);color:#e3d7ca}
+.terms li::before{content:counter(t);font:400 24px/1 "Playfair Display",serif;color:var(--gold)}
+@media(max-width:820px){.terms .wrap{grid-template-columns:1fr}}
+.contact{position:relative;overflow:hidden;text-align:center}
+.contact>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.25) blur(3px);transform:scale(1.05)}
+.contact .wrap{position:relative;z-index:2}.contact h2{font-size:clamp(40px,6vw,80px)}.contact h2 em{color:var(--gold)}
+.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:50px auto 40px;max-width:980px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cl div{padding:26px 14px;border-left:1px solid var(--line)}.cl div:first-child{border-left:0}.cl span{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}.cl a{text-decoration:none}
+@media(max-width:700px){.cl{grid-template-columns:1fr}.cl div{border-left:0;border-top:1px solid var(--line)}.cl div:first-child{border-top:0}}
+.foot{background:#0d0a08;color:#8d7f73;text-align:center;padding:26px 16px;font-size:13px}
+</style>
+<section class="band terms dark" id="terms" style="background:#1b1511"><div class="wrap">
+ <div><p class="kick rv">Booking</p><h2 class="rv">How booking works</h2><p class="lead rv">As published by Heavenly Handmade. Please book 12 to 15 days before your event.</p></div>
+ <ol class="rv">
+  <li>Booking is confirmed with a 50% advance (through Easypaisa or bank); the remaining 50% is paid on the event day.</li>
+  <li>If the event is cancelled, the advance is not refundable.</li>
+  <li>All decorative items and valuables are provided on a rental basis and are taken back after the event.</li>
+  <li>The booking is confirmed only after the advance is paid.</li>
+  <li>The theme and colours agreed at booking cannot be changed later.</li>
+  <li>If décor items are damaged through negligence or mishandling, the client pays their full cost.</li>
+  <li>Last-minute changes or extra requirements are charged on top of the package.</li>
+ </ol>
+</div></section>
+<section class="band contact dark" id="contact">
+ <img src="img/fb/fb00.jpg" alt="">
+ <div class="wrap">
+  <svg class="orn rv"><use href="#orn"/></svg>
+  <p class="kick rv">Enquiries</p>
+  <h2 class="rv">Let's plan your <em>celebration</em></h2>
+  <p class="lead rv" style="margin-inline:auto">Send Tuba your date, venue, theme and guest numbers on WhatsApp, and she will send you a package.</p>
+  <div class="cl rv"><div><span>WhatsApp · call</span><a href="https://wa.me/923313919696" target="_blank" rel="noopener">0331 3919696</a></div><div><span>Email</span><a href="mailto:tubaakhan.ta@gmail.com">tubaakhan.ta@gmail.com</a></div><div><span>Studio</span>Karachi, Pakistan</div></div>
+  <a class="btn gold rv" href="https://wa.me/message/Y3C5S4HOCDYGM1" target="_blank" rel="noopener">Start a WhatsApp chat</a>
+ </div>
+</section>
+<footer class="foot">© Heavenly Handmade Creations by Tuba Arsalan · Karachi · All photos and films are Heavenly Handmade's own work</footer>
+
+<style>
+.drawer{position:fixed;inset:0;z-index:90;display:none}.drawer.open{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(20,14,10,.55);animation:fade .5s}
+.drawer .panel{position:absolute;top:0;right:0;bottom:0;width:min(760px,100%);background:var(--paper);overflow:auto;padding:clamp(26px,4vw,54px);animation:slide .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes slide{from{transform:translateX(100%)}to{transform:none}}@keyframes fade{from{opacity:0}}
+.drawer .num{font:400 clamp(70px,9vw,110px)/1 "Playfair Display",serif;color:var(--gold)}
+.dx{position:sticky;top:0;float:right;width:48px;height:48px;border:1px solid var(--line);background:var(--paper);font-size:22px;cursor:pointer;color:var(--ink)}
+.index{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--line)}
+.mrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.mh h4{font:italic 400 26px/1.1 "Playfair Display",serif}.mh span{display:block;margin-top:6px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.mt{margin:2px 0 12px;color:var(--soft);font-size:14px;line-height:1.6}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}.thumbs button{position:relative;width:70px;aspect-ratio:1;padding:0;border:0;overflow:hidden;background:var(--ivory);cursor:pointer}
+.thumbs img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.thumbs button:hover img{transform:scale(1.08)}
+.thumbs .pv::after{content:"";position:absolute;right:6px;bottom:6px;border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;filter:drop-shadow(0 0 3px #000)}
+.mrow.empty h4{color:#c6b8a8}.mrow.empty .mt{font-style:italic;margin:0;color:#b3a594}
+@media(max-width:600px){.mrow{grid-template-columns:1fr}}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,6,5,.96);display:none;padding:max(2vw,10px);color:#f3ece2}
+.lb.open{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}
+.lb .media{display:grid;place-items:center;min-height:0;position:relative}
+.lb .media img,.lb .media video{max-width:100%;max-height:88vh;object-fit:contain}
+.lb .side{background:#1b1511;border:1px solid rgba(243,236,226,.12);padding:30px;overflow:auto;max-height:92vh;align-self:center}
+.lb .side h3{font-size:30px;margin-bottom:8px}.lb .meta{color:#cfab72;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
+.lb .side p{white-space:pre-line;margin:0 0 14px;color:#ddd0c2}.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:12px;border:1px solid rgba(243,236,226,.15);padding:3px 10px;color:#b9aa9b}
+.lb .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.lb .btn{border-color:rgba(243,236,226,.5);color:#f3ece2}.lb .btn.gold{background:#cfab72;border-color:#cfab72;color:#16110e}
+.x{position:absolute;top:14px;right:16px;z-index:3;width:48px;height:48px;border:1px solid rgba(243,236,226,.2);background:rgba(0,0,0,.6);color:#f3ece2;font-size:24px;cursor:pointer}
+.nv{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:1px solid rgba(243,236,226,.2);background:rgba(0,0,0,.55);color:#f3ece2;font-size:22px;cursor:pointer}.nv.p{left:6px}.nv.n{right:6px}
+.dots{position:absolute;bottom:6px;left:0;right:0;text-align:center;color:#b9aa9b;font-size:12px;letter-spacing:.14em}
+.nofilm{text-align:center}.nofilm img{max-height:70vh}
+@media(max-width:820px){.lb.open{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;overflow:auto}.lb .side{max-height:none}.lb .media img,.lb .media video{max-height:62vh}}
+</style>
+<div class="pl" id="pl" role="dialog" aria-modal="true" aria-label="Film player"><canvas id="plc" width="32" height="56" aria-hidden="true"></canvas><div class="pprog"><i id="pprog"></i></div><video id="pv" playsinline></video>
+ <div class="ptop"><div class="t"><h3 id="pt"></h3><p id="pm"></p></div><button class="pb" id="pShuf" aria-pressed="false">⤮ Shuffle</button><button class="pb" id="pSnd" aria-pressed="true">Sound on</button><button class="pb" id="pX" aria-label="Close player">✕</button></div>
+ <button class="pnav p" id="pP" aria-label="Previous film">←</button><button class="pnav n" id="pN" aria-label="Next film">→</button><div class="pq" id="pq"></div></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Year diary"><div class="scrim" id="scrim"></div><div class="panel" id="panel"></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Event details"><button class="x" id="lbX" aria-label="Close">×</button><div class="media" id="lbMedia"></div><div class="side" id="lbSide"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const CAT={wedding:'Weddings & mehndi',birthday:'Themed birthdays',bridal:'Bridal showers',dinner:'Dinners & anniversaries',baby:'Baby & aqiqah',farshi:'Farshi & get-togethers',corporate:'Corporate & shoots',celebration:'Celebrations'};
+const fmt=d=>{const [y,m,dd]=d.split('-');return +dd+' '+MONTHS[+m-1].slice(0,3)+' '+y};
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NOTES={
+ 2016:['Heavenly Handmade is already taking orders on Facebook','First client reviews arrive in November — "Whatever I want they can make!"'],
+ 2017:['Birthday décor teams set up before guests arrive','Clients praise work done on short notice'],
+ 2020:['Customised announcement boxes for clients','Booking terms and conditions published in July','More five-star recommendations in November'],
+ 2021:['Instagram launched in January — 78 posts in the first year','Kids\' themes take off: Baby Shark, Care Bears, Moana, Avengers, Lion King, Boss Baby, Unicorn','Beach date at Turtle Beach, Ramzan iftar and sehri farshi setups, ruksati and nikkah décor'],
+ 2022:['First wedding event of the year, plus engagement and mehndi décor','New services: trendy dinner table décor and full catering','A peacock-theme "masterpiece" at Dhanak ballroom, Candy Land, Disney Princess and Masquerade parties'],
+ 2023:['Corporate events at Breakthru: New Year, Gaming Week and Mango Mania','A 50th wedding anniversary, a daylight reception and a Cocomelon party at Hawksbay','Jungle theme becomes the most-requested theme — done five times'],
+ 2024:['TikTok films begin in April — mayun, dholki and rangoli nights','Décor for ARY drama shoots: a romantic dinner date and an old-style birthday','Actress Ramsha Khan\'s 30th birthday décor','Beach wedding reception at Hawksbay, mehndi & qawali at a farmhouse, a school open day and handmade organza butterflies'],
+ 2025:['Rangoli-theme mehndi and qawali night','Boho farshi setup for a corporate event at the beach','Aliysha Khan\'s birthday décor and a staff club mehndi in December'],
+ 2026:['Budget-friendly décor packages announced','Under-the-sea birthdays, candle-light anniversary dinners and Valentine\'s 2026','Dholki and mehndi nights, a jungle-theme birthday and a corporate annual picnic in August']
+};
+const FB_EVENTS=[
+ {d:'2016-11-28',t:'Review: "Honestly the best page"',k:'review'},
+ {d:'2017-03-31',t:'Review: décor done before guests arrived',k:'review'},
+ {d:'2017-09-17',t:'Review: great work on short notice',k:'review'},
+ {d:'2020-03-11',t:'Customised announcement boxes',k:'review'},
+ {d:'2020-07-18',t:'Booking terms published',k:'note'},
+ {d:'2020-11-14',t:'Review: "amazing work, very satisfied"',k:'review'}
+];
+const REVIEWS=[
+ {n:'Ayesha Umair',d:'March 2017',q:'They did a lot more than I asked them. Everyone at the birthday asked about the good decorations. The girls came and did the entire decorations before we had even arrived.'},
+ {n:'Erum Ayaz',d:'March 2022',q:'I had a limited budget and she arranged everything I asked so beautifully and perfectly on time. Highly recommended to everyone.'},
+ {n:'Aqiba Mirza',d:'November 2016',q:'I\'m in love with this page! Whatever I want they can make. Honestly the best page and a life saver.'},
+ {n:'Syeda Munazza Razi',d:'March 2020',q:'She made the best customised announcement boxes for me, at a reasonable price. Such a creative and talented professional.'},
+ {n:'Aazmir Khan',d:'Facebook review',q:'We did our birthday event with Heavenly Handmade. She is a great lady with a creative mind and super pocket-friendly packages. Highly recommended!'},
+ {n:'Uzma Haider',d:'September 2017',q:'Thank you Tuba for doing such great work on short notice. You did an amazing job — keep it up.'},
+ {n:'Narmeen Afridi',d:'2020',q:'She did amazing work. Very satisfied with the work, thank you so much.'}
+];
+
+let POSTS=[],VIDS=[],FB=[],FILMS=[];
+const CH={};const chunk=n=>CH[n]||(CH[n]=fetch('data/'+n+'.json').then(r=>r.json()));
+const setSrc=im=>{const r=im.dataset.r;if(!r)return;if(!r.includes('#')){im.src=r;return}const [n,k]=r.split('#');im.decoding='async';im.src=k.startsWith('p/')?'img/p/'+k.slice(2)+'.jpg':k.startsWith('t/')?'img/t/'+k.slice(2)+'.jpg':'img/vp/'+k+'.jpg'};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);setSrc(e.target)}}),{rootMargin:'600px'});
+const hyd=root=>root.querySelectorAll('img[data-r]:not([data-h])').forEach(im=>{im.dataset.h=1;io.observe(im)});
+const I=(r,alt='',extra='')=>`<img data-r="${esc(r)}" alt="${esc(alt)}" ${extra}>`;
+const rvo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvo.unobserve(e.target)}}),{threshold:.1});
+const reveal=root=>root.querySelectorAll('.rv:not(.in)').forEach(el=>rvo.observe(el));reveal(document);
+const nav=$('#nav');const onScroll=()=>nav.classList.toggle('show',scrollY>30);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const bestOf=k=>POSTS.filter(p=>(!k||p.k===k)&&p.im.length).sort((a,b)=>b.l-a.l);
+
+/* ---------- lightbox ---------- */
+const lb=$('#lb');let lbItems=[],lbIdx=0,lbImg=0;
+function openLB(items,i){const it=items[i];if(it&&it.type==='video'&&FILMS.includes(it.n)){const k=FL.findIndex(f=>f.n===it.n);openPlayer(FL,k<0?0:k);return}lbItems=items;lbIdx=i;lbImg=0;lb.classList.add('open');document.body.style.overflow='hidden';pauseFilms();drawLB()}
+function closeLB(){lb.classList.remove('open');if(!$('#drawer').classList.contains('open'))document.body.style.overflow='';$('#lbMedia').innerHTML=''}
+function drawLB(){
+ const it=lbItems[lbIdx];if(!it)return;const m=$('#lbMedia');
+ const film=it.type==='video'&&FILMS.includes(it.n);
+ if(it.type==='video'){m.innerHTML=film?`<video src="film/${esc(it.n)}.mp4" poster="film/${esc(it.n)}.jpg" controls autoplay playsinline></video>`:`<div class="nofilm">${I(it.poster,it.ti)}<p style="margin-top:14px"><a class="btn gold" href="https://www.tiktok.com/@heavenly.handmade7/video/${esc(it.id)}" target="_blank" rel="noopener">Watch this film on TikTok</a></p></div>`;m.querySelectorAll('img[data-r]').forEach(setSrc)}
+ else{const ims=it.im||[];m.innerHTML=I(ims[lbImg]||it.th,it.ti)+(ims.length>1?`<button class="nv p" data-d="-1" aria-label="Previous photo">‹</button><button class="nv n" data-d="1" aria-label="Next photo">›</button><div class="dots">${lbImg+1} / ${ims.length}</div>`:'');m.querySelectorAll('img[data-r]').forEach(setSrc)}
+ const link=it.type==='video'?`https://www.tiktok.com/@heavenly.handmade7/video/${it.id}`:(it.c?`https://www.instagram.com/p/${it.c}/`:'https://www.facebook.com/heavenlyhandmade.ta.pk');
+ $('#lbSide').innerHTML=`<div class="meta">${it.d?esc(fmt(it.d)):''}${it.k&&CAT[it.k]?' · '+esc(CAT[it.k]):''}</div><h3>${esc(it.ti)}</h3>${it.loc?`<p>${esc(it.loc)}</p>`:''}${it.tx?`<p>${esc(it.tx)}</p>`:''}${it.tg&&it.tg.length?`<div class="tags">${it.tg.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>`:''}
+ <div class="row"><a class="btn gold" href="https://wa.me/923313919696" target="_blank" rel="noopener">Book something similar</a><a class="btn" href="${link}" target="_blank" rel="noopener">Original post</a></div>
+ ${lbItems.length>1?`<div class="row"><button class="btn" data-e="-1">‹ Previous</button><button class="btn" data-e="1">Next ›</button></div>`:''}`;
+}
+lb.addEventListener('click',e=>{const t=e.target.closest('button');if(e.target===lb||t?.id==='lbX'){closeLB();return}
+ if(t?.dataset.d){const n=(lbItems[lbIdx].im||[]).length;lbImg=(lbImg+ +t.dataset.d+n)%n;drawLB()}
+ if(t?.dataset.e){lbIdx=(lbIdx+ +t.dataset.e+lbItems.length)%lbItems.length;lbImg=0;drawLB()}});
+document.addEventListener('keydown',e=>{
+ if(lb.classList.contains('open')){if(e.key==='Escape')closeLB();const n=(lbItems[lbIdx].im||[]).length;
+  if(e.key==='ArrowRight'){if(n>1&&lbImg<n-1){lbImg++}else{lbIdx=(lbIdx+1)%lbItems.length;lbImg=0}drawLB()}
+  if(e.key==='ArrowLeft'){if(lbImg>0){lbImg--}else{lbIdx=(lbIdx-1+lbItems.length)%lbItems.length;lbImg=0}drawLB()}return}
+ if($('#drawer').classList.contains('open')&&e.key==='Escape')closeDrawer()});
+
+/* ---------- hero slideshow ---------- */
+let hsI=0,hsT,HS=[];
+function buildHero(){
+ const seen=new Set();HS=[];
+ const pool=POSTS.filter(p=>p.im.length&&p.sz&&p.sz[0]&&p.sz[0][0]>=700).sort((a,b)=>b.l-a.l);
+ for(const k of ['wedding','birthday','bridal','dinner','wedding','baby','birthday','corporate','wedding','farshi','birthday','dinner','wedding','birthday']){const p=pool.find(x=>x.k===k&&!seen.has(x.c));if(p){seen.add(p.c);HS.push(p)}}
+ const h=$('#harch');h.insertAdjacentHTML('afterbegin',HS.map((p,i)=>`<div class="hs${i?'':' on'}">${I(p.im[0],p.ti)}</div>`).join(''));
+ h.querySelectorAll('img').forEach((im,i)=>{if(i<2)setSrc(im)});
+ showHS(0);$('#hPrev').onclick=()=>{showHS((hsI-1+HS.length)%HS.length)};$('#hNext').onclick=()=>{showHS((hsI+1)%HS.length)};
+ h.onclick=()=>openLB(HS.map(p=>({...p,type:'post'})),hsI);h.style.cursor='zoom-in';
+}
+function showHS(i){
+ const sl=[...document.querySelectorAll('.hs')];hsI=i;sl.forEach((d,j)=>d.classList.toggle('on',j===i));
+ const nx=sl[(i+1)%sl.length]?.querySelector('img');if(nx&&!nx.src)setSrc(nx);
+ const p=HS[i];$('#hcap').textContent=p.ti;$('#hcnt').textContent=String(i+1).padStart(2,'0')+' / '+String(HS.length).padStart(2,'0')+(p.k&&CAT[p.k]?'  ·  '+CAT[p.k].toUpperCase():'');
+ const bar=$('#hbar');bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;if(!reduce){bar.style.transition='width 6s linear';bar.style.width='100%'}
+ clearTimeout(hsT);if(!reduce)hsT=setTimeout(()=>showHS((hsI+1)%HS.length),6000);
+}
+
+/* ---------- the house: a slider of arches ---------- */
+function buildArches(){
+ const seen=new Set(HS.map(p=>p.c));const picks=bestOf().filter(p=>!seen.has(p.c)).slice(0,18);
+ const f=VIDS.find(v=>v.n===FILMS[1])||VIDS.find(v=>v.n===FILMS[0]);
+ $('#arches').innerHTML=`<figure><div class="arch"><video src="film/${f.n}.mp4" poster="film/${f.n}.jpg" muted loop playsinline autoplay preload="metadata"></video></div><figcaption>${esc(f.ti)}</figcaption></figure>`+picks.map((p,i)=>`<figure data-i="${i}"><div class="arch" style="cursor:zoom-in">${I(p.im[0],p.ti)}</div><figcaption>${esc(p.ti)}</figcaption></figure>`).join('');hyd($('#arches'));
+ const box=$('#arches');document.querySelector('.slider .sarr').onclick=e=>{const b=e.target.closest('button');if(b)box.scrollBy({left:+b.dataset.s*box.clientWidth*.8,behavior:'smooth'})};
+ box.onkeydown=e=>{if(e.key==='ArrowRight')box.scrollBy({left:box.clientWidth*.8,behavior:'smooth'});if(e.key==='ArrowLeft')box.scrollBy({left:-box.clientWidth*.8,behavior:'smooth'})};
+ box.onclick=e=>{const fg=e.target.closest('figure[data-i]');if(fg)openLB(picks.map(p=>({...p,type:'post'})),+fg.dataset.i)};
+}
+
+/* ---------- collections: each arch turns through its best photos ---------- */
+const COLS=[['wedding','Weddings & Mehndi','Nikkah, mehndi, dholki, mayun and receptions'],['birthday','Themed Birthdays','From Baby Shark to castles and carnivals'],['bridal','Bridal Showers','Farshi seating, florals and soft light'],['dinner','Dinners & Anniversaries','Candle-light tables and beach dates'],['baby','Baby & Aqiqah','Welcome-baby, aqiqah and roza khushai'],['corporate','Corporate & Shoots','Office celebrations and TV drama sets']];
+function buildCollections(){
+ $('#cgrid').innerHTML=COLS.map(([k,t,s])=>{const ps=bestOf(k).slice(0,5);return `<button class="col rv" data-k="${k}"><div class="arch">${ps.map((p,i)=>I(p.im[0],i?'':t,i?'':'class="on"')).join('')}</div><div class="dots2">${ps.map((p,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><h3>${t}</h3><p>${s}</p><span>Explore</span></button>`}).join('');
+ $('#cgrid').querySelectorAll('.arch').forEach(a=>a.querySelectorAll('img').forEach(im=>{im.dataset.h=1;io.observe(im)}));reveal($('#cgrid'));
+ let tick=0;if(!reduce)setInterval(()=>{tick++;$('#cgrid').querySelectorAll('.col').forEach((c,ci)=>{if((tick+ci)%2)return;const ims=c.querySelectorAll('.arch img'),ds=c.querySelectorAll('.dots2 i');if(ims.length<2)return;let i=[...ims].findIndex(x=>x.classList.contains('on'));ims[i].classList.remove('on');ds[i].classList.remove('on');i=(i+1)%ims.length;ims[i].classList.add('on');ds[i].classList.add('on')})},2600);
+ $('#cgrid').onclick=e=>{const b=e.target.closest('.col');if(!b)return;galCat=b.dataset.k;galN=40;drawGal();$('#archive').scrollIntoView()};
+}
+
+/* ---------- gallery: rows of photos always drifting ---------- */
+function buildMarquee(){
+ const all=[...POSTS].filter(p=>p.im.length).sort((a,b)=>b.l-a.l);const films=VIDS.filter(v=>FILMS.includes(v.n));
+ const rows=[[],[],[],[]];all.forEach((p,i)=>rows[i%4].push({...p,type:'post'}));films.forEach((v,i)=>rows[(i*3+1)%4].splice((i*5)%rows[(i*3+1)%4].length,0,{...v,type:'video',th:v.poster}));
+ $('#mrows').innerHTML=rows.map((r,ri)=>{const items=r.slice(0,48);const html=items.map((it,i)=>`<button data-r="${ri}" data-i="${i}" class="${it.type==='video'?'pv':''}" aria-label="${esc(it.ti)}">${I(it.th,'')}</button>`).join('');return `<div class="mq${ri%2?' rev':''}" style="--t:${150+ri*25}s">${html}${html.replace(/<button /g,'<button aria-hidden="true" tabindex="-1" ')}</div>`}).join('');
+ hyd($('#mrows'));
+ $('#mrows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=rows[+b.dataset.r].slice(0,48);openLB(r,+b.dataset.i)};
+}
+
+/* ---------- film titles and moods ---------- */
+const FT={v067:['Farshi birthday décor','birthday'],v056:['Mayun night','mehndi'],v091:['Handmade organza butterflies','bts'],v055:['Rangoli mayun','mehndi'],v087:['Moon & teddy bear theme','birthday'],v090:['School open day','bts'],v126:['A signature setup','bts'],v118:['Under the sea','birthday'],v119:['Candle-light anniversary dinner','wed'],v137:['Mehndi, behind the scenes','mehndi'],v130:['An evening setup','bts'],v121:['Preparations and the final look','bts'],v104:['Setting the stage','bts'],v100:['Engagement décor','wed'],v102:['Mehndi and dholki décor','mehndi'],v103:['Wedding décor, complete setup','wed'],v096:['A big project, behind the scenes','bts'],v099:["Nafayal's birthday party",'birthday'],v081:['From our YouTube channel','bts'],v123:['Under the sea, in colour','birthday'],v141:['Birthday décor','birthday'],v080:['A day of setting up','bts'],v128:['Under the sea, once more','birthday'],v068:['Castle theme first birthday','birthday'],v139:['Mehndi night','mehndi'],v070:['Mehndi night lights','mehndi'],v065:['A small dholki setup','mehndi'],v144:['Corporate annual picnic','bts']};
+const MOODS=[['mehndi','Mehndi Nights','Mayun · dholki · rangoli',()=>'img/fb/fb00.jpg'],['birthday','Birthdays','Themes children remember',()=>refOf('C20YwIIM4tI')],['wed','Weddings & Dinners','Engagements · nikkah · dinners',()=>refOf('Cos2puDjeoa')],['bts','Behind the Scenes','Handmade details & setups',()=>refOf('CLSyDyNnQIe')]];
+const refOf=c=>(POSTS.find(x=>x.c===c)||{im:['img/logo.jpg']}).im[0];
+let FL=[];
+function filmList(){FL=FILMS.map(n=>{const v=VIDS.find(x=>x.n===n);if(!v)return null;const m=FT[n]||[v.ti,'bts'];return {...v,ti:m[0],mood:m[1],type:'video'}}).filter(Boolean)}
+
+/* ---------- scenes: one picture across four moods ---------- */
+function buildScenes(){
+ const sc=$('#scenes');
+ sc.innerHTML=MOODS.map(([k,t,s,src],i)=>`<div class="sbg${i?'':' on'}" data-k="${k}">${I(src(),'')}</div>`).join('')+
+  MOODS.map(([k,t,s],i)=>{const n=FL.filter(f=>f.mood===k).length;return `<button class="sc2${i?'':' on'}" data-k="${k}"><div class="tab"><h3>${t}</h3><small>${s}</small></div><span class="play"><i></i>Play ${n} films</span></button>`}).join('');
+ sc.querySelectorAll('.sbg img').forEach(setSrc);
+ const act=k=>{sc.querySelectorAll('.sbg,.sc2').forEach(e=>e.classList.toggle('on',e.dataset.k===k))};
+ sc.querySelectorAll('.sc2').forEach(b=>{b.addEventListener('mouseenter',()=>act(b.dataset.k));b.addEventListener('focus',()=>act(b.dataset.k));
+  b.addEventListener('click',()=>{if(!b.classList.contains('on')&&matchMedia('(hover:none)').matches){act(b.dataset.k);return}openPlayer(FL.filter(f=>f.mood===b.dataset.k),0)})});
+}
+
+/* ---------- full-screen player: plays one film after another ---------- */
+let PQ=[],pi=0,pShuffle=false,pSound=true,pOrig=[];
+const pv=$('#pv'),pl=$('#pl'),pctx=$('#plc').getContext('2d');
+function openPlayer(list,i){pOrig=list.slice();PQ=pShuffle?shuffleFrom(list,i):list.slice();pi=pShuffle?0:i;pl.classList.add('open');document.body.style.overflow='hidden';pauseFilms();drawQueue();playAt(pi);try{pl.requestFullscreen&&!document.fullscreenElement&&pl.requestFullscreen().catch(()=>{})}catch(_){}}
+function shuffleFrom(list,i){const first=list[i],rest=list.filter((_,j)=>j!==i);for(let k=rest.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[rest[k],rest[r]]=[rest[r],rest[k]]}return [first,...rest]}
+function playAt(i){pi=(i+PQ.length)%PQ.length;const f=PQ[pi];pv.src=`film/${f.n}.mp4`;pv.poster=`film/${f.n}.jpg`;pv.muted=!pSound;pv.play().catch(()=>{pv.muted=true;pSound=false;syncSnd();pv.play().catch(()=>{})});
+ $('#pt').textContent=f.ti;$('#pm').textContent=`${fmt(f.d)} · ${pi+1} of ${PQ.length}`;$('#pq').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===pi));const on=$('#pq').children[pi];on&&on.scrollIntoView({inline:'center',block:'nearest'})}
+function drawQueue(){$('#pq').innerHTML=PQ.map((f,j)=>`<button data-j="${j}" aria-label="${esc(f.ti)}"><img src="film/${f.n}.jpg" alt="" loading="lazy"></button>`).join('')}
+function syncSnd(){$('#pSnd').textContent=pSound?'Sound on':'Sound off';$('#pSnd').setAttribute('aria-pressed',pSound)}
+function closePlayer(){pl.classList.remove('open');pv.pause();pv.removeAttribute('src');pv.load();if(!$('#drawer').classList.contains('open')&&!lb.classList.contains('open'))document.body.style.overflow='';try{document.fullscreenElement&&document.exitFullscreen()}catch(_){}}
+pv.addEventListener('ended',()=>playAt(pi+1));
+pv.addEventListener('timeupdate',()=>{if(pv.duration)$('#pprog').style.width=(pv.currentTime/pv.duration*100)+'%'});
+$('#pN').onclick=()=>playAt(pi+1);$('#pP').onclick=()=>playAt(pi-1);$('#pX').onclick=closePlayer;
+$('#pSnd').onclick=()=>{pSound=!pSound;pv.muted=!pSound;syncSnd();pv.play().catch(()=>{})};
+$('#pShuf').onclick=()=>{pShuffle=!pShuffle;$('#pShuf').setAttribute('aria-pressed',pShuffle);const cur=PQ[pi];PQ=pShuffle?shuffleFrom(PQ,pi):pOrig.slice();pi=PQ.indexOf(cur);drawQueue();$('#pq').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===pi));$('#pm').textContent=`${fmt(cur.d)} · ${pi+1} of ${PQ.length}`};
+$('#pq').onclick=e=>{const b=e.target.closest('button');if(b)playAt(+b.dataset.j)};
+document.addEventListener('keydown',e=>{if(!pl.classList.contains('open'))return;if(e.key==='Escape')closePlayer();if(e.key==='ArrowRight')playAt(pi+1);if(e.key==='ArrowLeft')playAt(pi-1);if(e.key===' '){e.preventDefault();pv.paused?pv.play():pv.pause()}});
+(function amb(){if(pl.classList.contains('open')&&pv.readyState>=2&&!reduce){try{pctx.drawImage(pv,0,0,32,56)}catch(_){}}setTimeout(()=>requestAnimationFrame(amb),120)})();
+
+/* ---------- films: one in the centre, the rest waiting either side ---------- */
+let fi=0,fsound=false;const flow=$('#flow');let fEls=[];
+function buildFilms(){
+ const list=FL;
+ flow.innerHTML=list.map((v,i)=>`<button class="fc" data-i="${i}" aria-label="${esc(v.ti)}"><img src="film/${v.n}.jpg" alt="" loading="lazy"></button>`).join('');
+ fEls=[...flow.children];
+ flow.onclick=e=>{const b=e.target.closest('.fc');if(!b)return;const i=+b.dataset.i;if(i!==fi){setFilm(i)}else{openPlayer(list,i)}};
+ $('#fPrev').onclick=()=>setFilm((fi-1+list.length)%list.length);$('#fNext').onclick=()=>setFilm((fi+1)%list.length);
+ $('#fSound').onclick=()=>{fsound=!fsound;$('#fSound').textContent=fsound?'Sound on':'Sound off';$('#fSound').setAttribute('aria-pressed',fsound);const v=fEls[fi].querySelector('video');if(v){v.muted=!fsound;v.play().catch(()=>{})}};
+ let sx=null;flow.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});flow.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)dx<0?$('#fNext').click():$('#fPrev').click();sx=null});
+ window._films=list;setFilm(0);
+ new IntersectionObserver(es=>{const v=fEls[fi]&&fEls[fi].querySelector('video');if(!v)return;es[0].isIntersecting?v.play().catch(()=>{}):v.pause()},{threshold:.3}).observe(flow);
+}
+function setFilm(i){
+ const list=window._films;fi=i;const n=list.length;
+ fEls.forEach((el,j)=>{let d=j-i;if(d>n/2)d-=n;if(d<-n/2)d+=n;const ad=Math.abs(d);
+  el.classList.toggle('off',ad>2);el.style.zIndex=10-ad;
+  el.style.transform=`translateX(calc(-50% + ${d*58}%)) scale(${ad===0?1:ad===1?.78:.6})`;el.style.filter=ad?'brightness(.35) saturate(.7)':'none';
+  const v=el.querySelector('video');
+  if(ad===0){if(!v){const nv=document.createElement('video');nv.src=`film/${list[j].n}.mp4`;nv.poster=`film/${list[j].n}.jpg`;nv.loop=true;nv.playsInline=true;nv.muted=!fsound;el.appendChild(nv);nv.play().catch(()=>{})}else{v.muted=!fsound;v.play().catch(()=>{})}}
+  else if(v){v.remove()}});
+ const v=list[i];$('#fmeta').innerHTML=`<h3>${esc(v.ti)}</h3><p>${esc(fmt(v.d))} · ${i+1} of ${n}</p>`;
+}
+function pauseFilms(){document.querySelectorAll('#flow video,#arches video').forEach(v=>v.pause())}
+
+/* ---------- our story ---------- */
+const YEARS=[2016,2017,2020,2021,2022,2023,2024,2025,2026];
+function yearItems(y){
+ const ps=POSTS.filter(p=>p.d.startsWith(y)).map(p=>({...p,type:'post'}));
+ const vs=VIDS.filter(v=>v.d.startsWith(y)).map(v=>({...v,type:'video',th:v.poster}));
+ const fb=FB_EVENTS.filter(f=>f.d.startsWith(y)).map(f=>({...f,ti:f.t,type:'post',th:'img/logo.jpg',tx:f.k==='note'?'Heavenly Handmade published its booking terms on Facebook — see "How booking works" below.':'From the reviews on the Heavenly Handmade Facebook page — see "Kind words".',im:[]}));
+ return [...fb,...ps,...vs].sort((a,b)=>a.d<b.d?-1:1);
+}
+const COVERS={2016:'img/fb/fb00.jpg',2017:'img/fb/fb15.jpg',2020:'img/fb/fb04.jpg',2022:'Ca969XdsOWY',2023:'C1Ss_MSMxqS'};
+function buildStory(){
+ $('#line').innerHTML=[...YEARS].reverse().map(y=>{const items=yearItems(String(y));
+  const posts=items.filter(i=>i.type==='post'&&i.c).length,vids=items.filter(i=>i.type==='video').length;
+  const cnt=[posts&&posts+' events',vids&&vids+' films'].filter(Boolean).join(' · ')||'From the Facebook page';
+  const cv=COVERS[y];let best=items.filter(i=>i.type==='post'&&i.im&&i.im.length).sort((a,b)=>(b.l||0)-(a.l||0))[0];
+  if(cv&&!cv.includes('/'))best=POSTS.find(p=>p.c===cv)||best;
+  return `<article class="yr rv"><div class="arch">${cv&&cv.includes('/')?I(cv,'Heavenly Handmade décor'):best?I(best.im[0],best.ti):'<img class="logo" src="img/logo.jpg" alt="Heavenly Handmade Creations by Tuba Arsalan">'}</div>
+   <div class="txt"><div class="num">${y}</div><div class="cnt">${esc(cnt)}</div><ul>${(NOTES[y]||[]).map(n=>`<li>${esc(n)}</li>`).join('')}</ul><button class="btn" data-y="${y}">Open the ${y} diary</button></div></article>`}).join('');
+ hyd($('#line'));reveal($('#line'));
+ $('#line').onclick=e=>{const b=e.target.closest('button[data-y]');if(b)openDrawer(+b.dataset.y)};
+}
+function openDrawer(y){
+ const items=yearItems(String(y));const p=$('#panel');
+ let h=`<button class="dx" id="dx" aria-label="Close diary">×</button><p class="kick">The diary</p><div class="num">${y}</div><ol class="index">`;
+ MONTHS.forEach((mn,mi)=>{const mm=String(mi+1).padStart(2,'0');const list=items.map((it,i)=>({it,i})).filter(o=>o.it.d.slice(5,7)===mm);
+  if(!list.length){h+=`<li class="mrow empty"><div class="mh"><h4>${mn}</h4></div><div><p class="mt">A quiet month</p></div></li>`;return}
+  const titles=[...new Set(list.map(o=>o.it.ti).filter(t=>!/^Event (highlight|reel)$/.test(t)))].slice(0,3);
+  h+=`<li class="mrow"><div class="mh"><h4>${mn}</h4><span>${list.length} ${list.length>1?'moments':'moment'}</span></div><div>${titles.length?`<p class="mt">${titles.map(esc).join(' · ')}</p>`:''}<div class="thumbs">${list.map(o=>`<button data-i="${o.i}" class="${o.it.type==='video'?'pv':''}" aria-label="${esc(o.it.ti)}">${I(o.it.th,'')}</button>`).join('')}</div></div></li>`});
+ p.innerHTML=h+'</ol>';p.scrollTop=0;$('#drawer').classList.add('open');document.body.style.overflow='hidden';
+ p.querySelectorAll('img[data-r]').forEach(im=>{im.dataset.h=1;new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){o.disconnect();setSrc(en.target)}}),{root:p,rootMargin:'300px'}).observe(im)});
+ p.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='dx')closeDrawer();else if(b.dataset.i)openLB(items,+b.dataset.i)};
+ $('#dx').focus();
+}
+function closeDrawer(){$('#drawer').classList.remove('open');document.body.style.overflow=''}
+$('#scrim').onclick=closeDrawer;
+
+/* ---------- archive ---------- */
+let galCat='all',galN=40,GAL=[];
+function buildGal(){GAL=[];[...POSTS].reverse().forEach(p=>p.im.forEach((src,j)=>GAL.push({src,p,j})));FB.forEach(src=>GAL.push({src,p:{ti:'From the Facebook page',k:'wedding',d:'',im:[src],tx:'',tg:[]},j:0}))}
+function drawGal(){
+ $('#gfilter').innerHTML=['all',...Object.keys(CAT)].map(k=>`<button class="chip" data-k="${k}" aria-pressed="${galCat===k}">${k==='all'?'All':CAT[k]}</button>`).join('');
+ const list=GAL.filter(g=>galCat==='all'||g.p.k===galCat);
+ $('#galLead').textContent=`${list.length} photos${galCat==='all'?' from her pages, newest first':' · '+CAT[galCat]}.`;
+ $('#gal').innerHTML=list.slice(0,galN).map((g,i)=>{const sz=g.p.sz&&g.p.sz[g.j];return `<button data-i="${i}" aria-label="${esc(g.p.ti)}">${I(g.src,g.p.ti,sz?`width="${sz[0]}" height="${sz[1]}"`:'style="min-height:200px"')}</button>`}).join('');hyd($('#gal'));
+ $('#gmore').style.display=list.length>galN?'':'none';
+ $('#gal').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=list[+b.dataset.i];openLB(list.map(x=>({...x.p,type:'post'})),+b.dataset.i);lbImg=g.j;drawLB()};
+}
+$('#gfilter').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){galCat=b.dataset.k;galN=40;drawGal()}});
+$('#gmore').addEventListener('click',()=>{galN+=40;drawGal()});
+
+/* ---------- kind words ---------- */
+let qi=0,qt;
+$('#qwrap').innerHTML=REVIEWS.map((r,i)=>`<figure class="q${i?'':' on'}"><p>“${esc(r.q)}”</p><footer>${esc(r.n)}<span>${esc(r.d)} · recommends Heavenly Handmade</span></footer></figure>`).join('');
+$('#qnav').innerHTML=REVIEWS.map((r,i)=>`<button aria-label="Review by ${esc(r.n)}" aria-current="${!i}" data-q="${i}"></button>`).join('');
+const showQ=i=>{qi=i;document.querySelectorAll('.q').forEach((q,j)=>q.classList.toggle('on',j===i));document.querySelectorAll('#qnav button').forEach((b,j)=>b.setAttribute('aria-current',j===i))};
+const autoQ=()=>{clearInterval(qt);if(!reduce)qt=setInterval(()=>showQ((qi+1)%REVIEWS.length),7000)};
+$('#qnav').onclick=e=>{const b=e.target.closest('button');if(b){showQ(+b.dataset.q);autoQ()}};autoQ();
+
+/* ---------- load ---------- */
+Promise.all([fetch('posts.json').then(r=>r.json()),fetch('videos.json').then(r=>r.json()),fetch('fb.json').then(r=>r.json()).catch(()=>[]),fetch('film/pick.json').then(r=>r.json())]).then(([p,v,f,fl])=>{
+ POSTS=p;VIDS=v;FB=f;FILMS=fl;
+ $('#stEvents').textContent=(POSTS.length+VIDS.length)+'+';
+ const ref=c=>(POSTS.find(x=>x.c===c)||{im:['img/logo.jpg']}).im[0];
+ $('#shots').innerHTML=I(ref('Ca93Hs3P7vl'),'WhatsApp message from a client: everyone loved the setup and asked for your number')+I(ref('Ca91yFysjYM'),'Erum Ayaz recommends Heavenly Handmade on Facebook');hyd($('#shots'));
+ filmList();buildHero();buildArches();buildCollections();buildMarquee();buildScenes();buildFilms();buildStory();buildGal();drawGal();
+}).catch(()=>{$('#line').textContent='Our story could not load. Please refresh the page.'});
+}
+</script>
+</body>
+</html>
