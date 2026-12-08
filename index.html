@@ -536,7 +536,7 @@ function showHS(i){
 function buildArches(){
  const seen=new Set(HS.map(p=>p.c));const picks=bestOf().filter(p=>!seen.has(p.c)).slice(0,18);
  const f=VIDS.find(v=>v.n===FILMS[1])||VIDS.find(v=>v.n===FILMS[0]);
- $('#arches').innerHTML=`<figure><div class="arch"><video src="film/${f.n}.mp4" poster="film/${f.n}.jpg" muted loop playsinline autoplay preload="metadata"></video></div><figcaption>${esc(f.ti)}</figcaption></figure>`+picks.map((p,i)=>`<figure data-i="${i}"><div class="arch" style="cursor:zoom-in">${I(p.im[0],p.ti)}</div><figcaption>${esc(p.ti)}</figcaption></figure>`).join('');hyd($('#arches'));
+ $('#arches').innerHTML=``+picks.map((p,i)=>`<figure data-i="${i}"><div class="arch" style="cursor:zoom-in">${I(p.im[0],p.ti)}</div><figcaption>${esc(p.ti)}</figcaption></figure>`).join('');hyd($('#arches'));
  const box=$('#arches');document.querySelector('.slider .sarr').onclick=e=>{const b=e.target.closest('button');if(b)box.scrollBy({left:+b.dataset.s*box.clientWidth*.8,behavior:'smooth'})};
  box.onkeydown=e=>{if(e.key==='ArrowRight')box.scrollBy({left:box.clientWidth*.8,behavior:'smooth'});if(e.key==='ArrowLeft')box.scrollBy({left:-box.clientWidth*.8,behavior:'smooth'})};
  box.onclick=e=>{const fg=e.target.closest('figure[data-i]');if(fg)openLB(picks.map(p=>({...p,type:'post'})),+fg.dataset.i)};
@@ -681,7 +681,7 @@ $('#qnav').onclick=e=>{const b=e.target.closest('button');if(b){showQ(+b.dataset
 
 /* ---------- load ---------- */
 Promise.all([fetch('posts.json').then(r=>r.json()),fetch('videos.json').then(r=>r.json()),fetch('fb.json').then(r=>r.json()).catch(()=>[]),fetch('film/pick.json').then(r=>r.json())]).then(([p,v,f,fl])=>{
- POSTS=p;VIDS=v;FB=f;FILMS=fl;
+ const NOTHERS=new Set(["v056"]);POSTS=p;VIDS=v.filter(x=>!NOTHERS.has(x.n));FB=f;FILMS=fl.filter(n=>!NOTHERS.has(n));
  $('#stEvents').textContent=(POSTS.length+VIDS.length)+'+';
  const ref=c=>(POSTS.find(x=>x.c===c)||{im:['img/logo.jpg']}).im[0];
  $('#shots').innerHTML=I(ref('Ca93Hs3P7vl'),'WhatsApp message from a client: everyone loved the setup and asked for your number')+I(ref('Ca91yFysjYM'),'Erum Ayaz recommends Heavenly Handmade on Facebook');hyd($('#shots'));
